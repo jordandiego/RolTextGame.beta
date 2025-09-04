@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixel Quest Echoes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Pixel Quest Echoes</h1>
+  </header>
+
+  <main id="game">
+    <!-- Pantalla principal -->
+    <section id="screen" class="card">
+      <div id="location-name" class="title">Town Square</div>
+      <div id="enemy-panel" class="hidden">
+        <p><strong id="enemy-name"></strong></p>
+        <p>HP: <span id="enemy-hp"></span></p>
+      </div>
+      <div id="story" class="story"></div>
+    </section>
+
+    <!-- Panel lateral -->
+    <aside id="sidebar">
+      <!-- Menú Colapsable - Stats -->
+      <div class="card collapsible">
+        <h2 class="collapsible-header" data-target="stats-content">📊 Stats</h2>
+        <div id="stats-content" class="collapsible-content">
+          <div class="stat-bar">
+            <p>HP:</p>
+            <div class="bar-container">
+              <div id="hp-bar" class="bar hp-bar"></div>
+              <span id="hp-text" class="bar-text"></span>
+            </div>
+          </div>
+          <div class="stat-bar">
+            <p>MP:</p>
+            <div class="bar-container">
+              <div id="mp-bar" class="bar mp-bar"></div>
+              <span id="mp-text" class="bar-text"></span>
+            </div>
+          </div>
+          <div class="stat-bar">
+            <p>XP:</p>
+            <div class="bar-container">
+              <div id="xp-bar" class="bar xp-bar"></div>
+              <span id="xp-text" class="bar-text"></span>
+            </div>
+          </div>
+          <p>Gold: <span id="gold"></span></p>
+          <p>Level: <span id="level"></span></p>
+           <!-- Atributos con botones + -->
+		  <div class="stat-row">
+			<span>STR: <span id="strength"></span></span>
+			<button class="stat-btn plus-btn" data-stat="strength" title="Increase Strength">+</button>
+		  </div>
+		  <div class="stat-row">
+			<span>AGI: <span id="agility"></span></span>
+			<button class="stat-btn plus-btn" data-stat="agility" title="Increase Agility">+</button>
+		  </div>
+		  <div class="stat-row">
+			<span>INT: <span id="intelligence"></span></span>
+			<button class="stat-btn plus-btn" data-stat="intelligence" title="Increase Intelligence">+</button>
+		  </div>
+		  
+		  <p>Stat Points: <span id="stat-points">0</span></p>
+		</div>
+        </div>
+      </div>
+
+      <!-- Menú Colapsable - Quick Actions -->
+      <div class="card collapsible">
+        <h2 class="collapsible-header" data-target="quickactions-content">⚡ Quick Actions</h2>
+        <div id="quickactions-content" class="collapsible-content">
+          <button class="btn" id="inventoryBtn">🎒 Inventory</button>
+          <button class="btn" id="statsBtn">📊 Stats</button>
+          <button class="btn" id="restBtn">🛏️ Rest</button>
+          <button class="btn" id="shopBtn">🛒 Shop</button>
+        </div>
+      </div>
+
+      <!-- Menú Combat (solo visible en combate) -->
+      <div id="combat-menu" class="card collapsible hidden">
+        <h2 class="collapsible-header" data-target="combat-content">⚔️ Combat</h2>
+        <div id="combat-content" class="collapsible-content">
+          <div class="action-buttons-grid">
+            <button class="btn" id="attackBtn">⚔️ Attack</button>
+            <button class="btn" id="magicBtn">✨ Magic</button>
+            <button class="btn" id="itemBtn">🧪 Item</button>
+            <button class="btn" id="fleeBtn">🏃 Flee</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú Navigation (solo visible fuera de combate) -->
+      <div id="navigation-menu" class="card collapsible">
+        <h2 class="collapsible-header" data-target="navigation-content">🧭 Navigation</h2>
+        <div id="navigation-content" class="collapsible-content">
+          <div class="direction-buttons">
+            <button class="btn north-btn" data-direction="north">⬆️ North</button>
+            <button class="btn west-btn" data-direction="west">⬅️ West</button>
+            <button class="btn east-btn" data-direction="east">➡️ East</button>
+            <button class="btn south-btn" data-direction="south">⬇️ South</button>
+            <button class="btn up-btn" data-direction="up">🔼 Up</button>
+            <button class="btn down-btn" data-direction="down">🔽 Down</button>
+            <button class="btn enter-btn" data-direction="enter">🚪 Enter</button>
+            <button class="btn out-btn" data-direction="out">🚪 Exit</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Modales -->
+    <!-- Modal de Inventario -->
+    <div id="inventoryModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🎒 Inventory</h2>
+        <p>Gold: <span id="inventoryGold">0</span> 🪙</p>
+        <div>
+          <h3>Items</h3>
+          <ul id="inventoryList"></ul>
+        </div>
+        <div>
+          <h3>Equipment</h3>
+          <ul id="equipmentList">
+            <li>Right Hand: <span id="equip-rightHand">Empty</span></li>
+            <li>Armor: <span id="equip-armor">Empty</span></li>
+            <li>Accessory: <span id="equip-accessory">Empty</span></li>
+          </ul>
+        </div>
+        <button class="btn" id="closeInventoryBtn">❌ Close</button>
+      </div>
+    </div>
+
+    <!-- Modal de Estadísticas -->
+    <div id="statsModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>📊 Character Stats</h2>
+        <p>Level: <span id="modalLevel"></span></p>
+        <p>Stat Points: <span id="modalStatPoints"></span></p>
+        
+        <div class="stat-display">
+          <p>Strength: <span id="modalStrength"></span> (+<span id="strBonus">0</span> ATK, +<span id="strHpBonus">0</span> HP)</p>
+          <button class="btn stat-btn" data-stat="strength" id="addStrBtn">+ STR</button>
+        </div>
+        
+        <div class="stat-display">
+          <p>Agility: <span id="modalAgility"></span> (+<span id="agiDefBonus">0</span> DEF)</p>
+          <button class="btn stat-btn" data-stat="agility" id="addAgiBtn">+ AGI</button>
+        </div>
+        
+        <div class="stat-display">
+          <p>Intelligence: <span id="modalIntelligence"></span> (+<span id="intMpBonus">0</span> MP, +<span id="intMagicBonus">0</span> MAG)</p>
+          <button class="btn stat-btn" data-stat="intelligence" id="addIntBtn">+ INT</button>
+        </div>
+        
+        <button class="btn" id="closeStatsBtn">❌ Close</button>
+      </div>
+    </div>
+
+    <!-- Modal Tienda -->
+    <div id="shopModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>General Store</h2>
+        <p>Your gold: <span id="shopGold">0</span> 🪙</p>
+        <div>
+          <h3>Buy</h3>
+          <ul id="shopBuyList"></ul>
+        </div>
+        <div>
+          <h3>Sell</h3>
+          <ul id="shopSellList"></ul>
+        </div>
+        <button class="btn" id="closeShopBtn">❌ Close</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pixel Quest Echoes</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header, footer {
+  background: #222;
+  padding: 10px;
+  text-align: center;
+}
+
+main#game {
+  display: flex;
+  flex-direction: row; /* Asegura que la barra lateral y la pantalla estén una al lado de la otra */
+  flex: 1;
+}
+
+#screen {
+  flex: 1; /* Ocupa el espacio restante */
+  padding: 15px;
+  overflow-y: auto;
+  background: #111;
+}
+
+#sidebar {
+  width: 250px; /* Ancho fijo para el menú delgado */
+  padding: 10px;
+  background: #1a1a1a;
+  display: flex; /* Utiliza flexbox para los elementos internos */
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto; /* ¡Añade esto para el scroll vertical! */
+}
+
+.card {
+  background: #2a2a2a;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.story {
+  max-height: 300px; /* Aumenta la altura */
+  min-height: 200px; /* Altura mínima */
+  overflow-y: auto;
+  padding: 10px; /* Más padding */
+  border: 1px solid #444; /* Borde más visible */
+  border-radius: 5px;
+  margin-top: 15px;
+  background-color: #1a1a1a; /* Fondo diferenciado */
+  flex: 1;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+  background: #444;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #666;
+}
+
+.direction-buttons {
+  display: grid;
+  grid-template-areas:
+        ". up ."
+        "left . right"
+        ". down .";
+  gap: 5px; /* Espacio entre los botones */
+  margin-top: 10px;
+  width: 150px; /* Ancho fijo para centrar */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.direction-buttons .north-btn { grid-area: up; }
+.direction-buttons .west-btn { grid-area: left; }
+.direction-buttons .east-btn { grid-area: right; }
+.direction-buttons .south-btn { grid-area: down; }
+
+.direction-buttons div {
+  display: flex;
+  gap: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Mensajes narrativos */
+.msg-combat { color: #ff5555; }
+.msg-loot { color: #ffaa00; }
+.msg-stat { color: #55ff55; }
+.msg-shop { color: #00aaff; }
+
+/* Modal tienda */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* Estilo de las barras de progreso */
+.stat-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.stat-bar p {
+  margin: 0;
+  width: 40px; /* Ancho fijo para alinear el texto */
+}
+
+.bar-container {
+  flex: 1;
+  background: #444;
+  border: 1px solid #666;
+  border-radius: 4px;
+  height: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  transition: width 0.3s ease-in-out;
+  border-radius: 3px;
+}
+
+.bar-text {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.hp-bar { background-color: #e74c3c; } /* Rojo para HP */
+.mp-bar { background-color: #3498db; } /* Azul para MP */
+.xp-bar { background-color: #f1c40f; } /* Amarillo para XP */
+
+.actions-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.action-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas de igual ancho */
+    gap: 10px; /* Espacio entre los botones */
+    margin-bottom: 10px;
+}
+
+/* Reducimos el padding de los botones en esta sección para que sean más compactos */
+.action-buttons-grid .btn {
+    padding: 10px;
+}
+
+.msg-system { color: #888; font-style: italic; }
+
+.msg-narrative { 
+  color: #dddddd; 
+  margin: 5px 0;
+}
+
+.stat-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  padding: 8px;
+  background: #2a2a2a;
+  border-radius: 5px;
+}
+
+.stat-btn {
+  width: auto;
+  padding: 5px 10px;
+  margin: 0;
+}
+
+.modal-content h3 {
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-top: 15px;
+}
+
+#inventoryList li, #equipmentList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0;
+  padding: 5px;
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.equip-btn {
+  padding: 3px 8px;
+  font-size: 0.8em;
+}
+
+/* Mejora para los botones de dirección */
+.direction-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.direction-buttons .btn {
+  padding: 8px 5px;
+  font-size: 0.9em;
+}
+
+/* Estilos para el modal de estadísticas */
+.stat-bonus {
+  font-size: 0.9em;
+  color: #55ff55;
+  margin-left: 10px;
+}
+
+/* Estilos para menús colapsables - CORREGIDO */
+.collapsible {
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.collapsible-header {
+  cursor: pointer;
+  padding: 10px;
+  background: #333;
+  border-radius: 5px;
+  margin: -10px -10px 0 -10px;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+}
+
+.collapsible-header::after {
+  content: '▼';
+  margin-left: auto;
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+}
+
+.collapsible-header.collapsed::after {
+  transform: rotate(-90deg);
+}
+
+.collapsible-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 500px;
+  opacity: 1;
+}
+
+.collapsible-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+/* NUNCA usar display: none en el contenido colapsable */
+.collapsible-content {
+  display: block !important;
+}
+
+/* Estado inicial - colapsar algunos menús por defecto */
+#stats-content.collapsed,
+#quickactions-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+#stats-content:not(.collapsed),
+#quickactions-content:not(.collapsed) {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Asegurar que el contenido colapsable tenga padding cuando está expandido */
+.collapsible-content:not(.collapsed) {
+  padding: 10px 0;
+}
+
+/* Estilos específicos para el contenido de stats */
+#stats-content {
+  padding: 10px 0;
+}
+
+#stats-content .stat-bar {
+  margin: 8px 0;
+}
+
+#stats-content p {
+  margin: 5px 0;
+  color: #eee;
+}
+
+/* Estilos específicos para quick actions */
+#quickactions-content {
+  padding: 10px 0;
+}
+
+#quickactions-content .btn {
+  margin: 5px 0;
+  width: 100%;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0;
+  padding: 3px;
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.stat-btn {
+  background: #444;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-btn:hover:not(:disabled) {
+  background: #666;
+}
+
+.stat-btn:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.plus-btn {
+  background: #4caf50;
+}
+
+.plus-btn:hover:not(:disabled) {
+  background: #45a049;
+}
+
+/* Estilo para cuando hay puntos disponibles */
+.has-points {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { background-color: #4caf50; }
+  50% { background-color: #45a049; }
+  100% { background-color: #4caf50; }
+}
